@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Conjugación Imperfecta</title>
+    
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+            text-align: center;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #0056b3; /* Un azul oscuro para el título */
+            border-bottom: 2px solid #0056b3;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        /* Contenedor para las dos tarjetas */
+        .contenedor-tarjetas {
+            display: flex;
+            justify-content: center;
+            gap: 20px; /* Espacio entre las tarjetas */
+            margin: 30px 0;
+            flex-wrap: wrap; /* Para que se vea bien en móviles */
+        }
+
+        /* Estilo de las tarjetas (rectángulos) - TAMAÑO CAMBIADO */
+        .tarjeta {
+            background-color: #ffffff;
+            border: 2px solid #007bff; /* Borde azul */
+            border-radius: 15px; /* Bordes redondeados */
+            width: 300px;  /* Más ancho */
+            height: 150px; /* Más alto */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.2em; /* Fuente más grande para el nuevo tamaño */
+            font-weight: bold;
+            color: #333;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            padding: 10px;
+        }
+
+        /* Contenedor para los botones */
+        .contenedor-botones {
+            display: flex;
+            justify-content: center;
+            gap: 15px; /* Espacio entre los botones */
+            margin-top: 20px;
+        }
+
+        /* Botón principal (verde) */
+        #boton-juego {
+            background-color: #28a745; 
+            color: white;
+            font-size: 1.3em;
+            font-weight: bold;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        #boton-juego:hover {
+            background-color: #218838;
+        }
+
+        /* Nuevo botón "Empezar de nuevo" (naranja) */
+        #boton-reset {
+            background-color: #ffc107; /* Naranja/ámbar */
+            color: #333;
+            font-size: 1.3em;
+            font-weight: bold;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        #boton-reset:hover {
+            background-color: #e0a800;
+        }
+
+        /* Sección de instrucciones (sin cambios) */
+        .instrucciones {
+            max-width: 600px;
+            margin: 40px auto; /* Centrado */
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 25px;
+            text-align: left;
+            line-height: 1.6;
+        }
+
+        .instrucciones h2 {
+            color: #0056b3;
+            text-align: center;
+            margin-top: 0;
+        }
+
+        .instrucciones ol {
+            padding-left: 20px;
+        }
+
+        .instrucciones li {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>LA CONJUGACIÓN IMPERFECTA</h1>
+
+    <div class="contenedor-tarjetas">
+        <div class="tarjeta" id="verbo-caja">
+            Verbo
+        </div>
+        
+        <div class="tarjeta" id="pronombre-caja">
+            Pronombre
+        </div>
+    </div>
+
+    <div class="contenedor-botones">
+        <button id="boton-juego">¡Empezamos!</button>
+        <button id="boton-reset">Empezar de nuevo</button>
+    </div>
+
+    <div class="instrucciones">
+        <h2>📜 Instrucciones del Juego</h2>
+        <ol>
+            <li>Formad equipos de 3 o 4 personas.</li>
+            <li>El primer jugador pulsa "¡Empezamos!".</li>
+            <li>El jugador debe conjugar el verbo (tarjeta izquierda) en el **pretérito imperfecto** usando el pronombre (tarjeta derecha).</li>
+            <li>Si acierta, el turno pasa al compañero de la derecha.</li>
+            <li>El nuevo jugador pulsa "Siguiente tarjeta" y repite el proceso.</li>
+            <li>Cuando termina el tiempo, el estudiante que está conjugando el verbo en ese momento pierde. El juego continúa hasta que solo queda un estudiante</li>
+        </ol>
+    </div>
+
+    <script>
+        // --- Listas de datos ---
+
+        const verbos = [
+            'hablar', 'comer', 'vivir', 'ser', 'ir', 'ver',
+            'estudiar', 'aprender', 'escribir', 'cantar',
+            'beber', 'abrir', 'bailar', 'correr', 'recibir',
+            'trabajar', 'comprender', 'decidir', 'comprar',
+            'leer', 'subir', 'mirar', 'tener', 'pedir',
+            'escuchar', 'poder', 'sentir', 'caminar', 'saber', 'salir'
+        ];
+
+        const pronombres = [
+            'yo', 'tú', 'él', 'ella', 'usted', 
+            'nosotros', 'nosotras', 'vosotros', 'vosotras',
+            'ellos', 'ellas', 'ustedes'
+        ];
+
+        // --- Elementos del DOM ---
+
+        const verboEl = document.getElementById('verbo-caja');
+        const pronombreEl = document.getElementById('pronombre-caja');
+        const botonEl = document.getElementById('boton-juego');
+        const botonResetEl = document.getElementById('boton-reset'); // Nuevo botón
+
+        // --- Estado del juego ---
+        let juegoIniciado = false;
+
+        // --- Funciones ---
+
+        /**
+         * Devuelve un elemento aleatorio de un array.
+         */
+        function obtenerElementoAleatorio(arr) {
+            const indice = Math.floor(Math.random() * arr.length);
+            return arr[indice];
+        }
+
+        /**
+         * Genera una nueva combinación de verbo y pronombre y la muestra.
+         */
+        function generarRonda() {
+            const verboNuevo = obtenerElementoAleatorio(verbos);
+            const pronombreNuevo = obtenerElementoAleatorio(pronombres);
+
+            verboEl.textContent = verboNuevo;
+            pronombreEl.textContent = pronombreNuevo;
+        }
+
+        /**
+         * Maneja el clic en el botón principal ("¡Empezamos!" / "Siguiente verbo").
+         */
+        function manejarClick() {
+            // Si es la primera vez que se pulsa
+            if (!juegoIniciado) {
+                juegoIniciado = true;
+                botonEl.textContent = 'Siguiente verbo'; // Texto cambiado
+            }
+            
+            // Siempre genera una nueva ronda al hacer clic
+            generarRonda();
+        }
+
+        /**
+         * Nueva función para resetear el juego.
+         */
+        function resetJuego() {
+            juegoIniciado = false; // Reinicia el estado
+            botonEl.textContent = '¡Empezamos!'; // Reinicia el botón principal
+            verboEl.textContent = 'Verbo'; // Reinicia la tarjeta de verbo
+            pronombreEl.textContent = 'Pronombre'; // Reinicia la tarjeta de pronombre
+        }
+
+        // --- Event Listeners ---
+        
+        // Añade el detector de eventos al botón principal
+        botonEl.addEventListener('click', manejarClick);
+
+        // Añade el detector de eventos al nuevo botón de reset
+        botonResetEl.addEventListener('click', resetJuego);
+
+    </script>
+
+</body>
+</html>
